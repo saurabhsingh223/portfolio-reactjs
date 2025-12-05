@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon Generator - Profile to Favicon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a14 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .container {
+            background: rgba(20, 184, 166, 0.1);
+            border: 2px solid rgba(20, 184, 166, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            color: #14b8a6;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+        
+        .upload-area {
+            border: 2px dashed rgba(20, 184, 166, 0.5);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.05);
+        }
+        
+        .upload-area.dragover {
+            border-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.1);
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .preview-area {
+            display: none;
+            margin-top: 2rem;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .preview-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(20, 184, 166, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(20, 184, 166, 0.2);
+        }
+        
+        .preview-item canvas {
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: white;
+        }
+        
+        .preview-label {
+            font-size: 0.85rem;
+            color: #14b8a6;
+            font-weight: 600;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(20, 184, 166, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .instructions {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(20, 184, 166, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #14b8a6;
+        }
+        
+        .instructions h3 {
+            color: #14b8a6;
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+            color: #b0b0b0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Favicon Generator</h1>
+        <p class="subtitle">Convert your profile picture to favicon</p>
+        
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📸</div>
+            <p style="color: #14b8a6; font-weight: 600; margin-bottom: 0.5rem;">
+                Click to upload or drag & drop
+            </p>
+            <p style="color: #b0b0b0; font-size: 0.9rem;">
+                Your profile picture (JPG, PNG)
+            </p>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+        
+        <div class="preview-area" id="previewArea">
+            <h3 style="color: #14b8a6; margin-bottom: 1rem;">Preview:</h3>
+            <div class="preview-grid">
+                <div class="preview-item">
+                    <canvas id="canvas16" width="16" height="16"></canvas>
+                    <div class="preview-label">16x16</div>
+                </div>
+                <div class="preview-item">
+                    <canvas id="canvas32" width="32" height="32"></canvas>
+                    <div class="preview-label">32x32</div>
+                </div>
+                <div class="preview-item">
+                    <canvas id="canvas180" width="180" height="180"></canvas>
+                    <div class="preview-label">180x180</div>
+                </div>
+            </div>
+            
+            <button class="btn" id="downloadBtn">Download All Favicons</button>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Instructions:</h3>
+            <ol>
+                <li>Upload your profile picture above</li>
+                <li>Click "Download All Favicons" to get the files</li>
+                <li>Extract the downloaded files to your <code>public/</code> folder</li>
+                <li>The favicon will automatically work!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewArea = document.getElementById('previewArea');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let uploadedImage = null;
+
+        // Click to upload
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleImage(file);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleImage(file);
+            }
+        });
+
+        function handleImage(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    uploadedImage = img;
+                    generatePreviews(img);
+                    previewArea.style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function generatePreviews(img) {
+            const sizes = [
+                { id: 'canvas16', size: 16 },
+                { id: 'canvas32', size: 32 },
+                { id: 'canvas180', size: 180 }
+            ];
+
+            sizes.forEach(({ id, size }) => {
+                const canvas = document.getElementById(id);
+                const ctx = canvas.getContext('2d');
+                
+                // Make it circular
+                ctx.clearRect(0, 0, size, size);
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                
+                // Draw image
+                ctx.drawImage(img, 0, 0, size, size);
+            });
+        }
+
+        downloadBtn.addEventListener('click', async () => {
+            if (!uploadedImage) return;
+
+            // Create a zip-like structure (we'll download individual files)
+            const sizes = [
+                { name: 'favicon-16x16.png', size: 16 },
+                { name: 'favicon-32x32.png', size: 32 },
+                { name: 'apple-touch-icon.png', size: 180 },
+                { name: 'android-chrome-192x192.png', size: 192 }
+            ];
+
+            for (const { name, size } of sizes) {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Make it circular
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.clip();
+                
+                // Draw image
+                ctx.drawImage(uploadedImage, 0, 0, size, size);
+
+                // Download
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = name;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+
+                // Small delay between downloads
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+
+            alert('✅ All favicon files downloaded! \n\nMove them to your public/ folder and refresh your site.');
+        });
+    </script>
+</body>
+</html>
